@@ -370,6 +370,13 @@
 				  <!--<i class="bi bi-circle"></i>--><span>Sync & Export</span>
 			  </a>
 		  </li>
+
+		  <li>
+			  <a href="#Security&WAFConfiguration" class="nav-link-sub collapsed">
+				  <!--<i class="bi bi-circle"></i>--><span>Security & WAF Configuration</span>
+			  </a>
+		  </li>
+
 		  <li>
 					  <a href="#health-check section" class="nav-link-sub collapsed">
 						  <!--<i class="bi bi-circle"></i>--><span>Authenion Health-check</span>
@@ -709,12 +716,12 @@
 
 
 					<p class="col-para"><b>Distribution</b>: December 2026</p>
-					<p class="col-para"><b>Version</b>: Authenion - 3.2.0.0</p>
+					<p class="col-para"><b>Version</b>: Authenion - 3.2.1.0</p>
 					<p class="col-para"><b>Software Download</b>: <a href="https://support.likemindsconsulting.com" target="_blank"><u>LikeMinds Helpdesk portal</u></a></p>
 
-					<p class="col-para"><b>Read</b>: <a href="https://support.likemindsconsulting.com/en/support/solutions/articles/48001289468-authenion-3-2-0-0-release-notes" target="_blank"><u>Release Summary</u></a>, 
-						                             <a href="https://support.likemindsconsulting.com/en/support/solutions/articles/48001289468-authenion-3-2-0-0-release-notes" target="_blank"><u>Features & Enhancements</u></a>, 
-													 <a href="https://support.likemindsconsulting.com/en/support/solutions/articles/48001289468-authenion-3-2-0-0-release-notes" target="_blank"><u>Fixes</u></a>.</p>
+					<p class="col-para"><b>Read</b>: <a href="https://support.likemindsconsulting.com/en/support/solutions/articles/48001290012-authenion-3-2-1-0-release-notes" target="_blank"><u>Release Summary</u></a>, 
+						                             <a href="https://support.likemindsconsulting.com/en/support/solutions/articles/48001290012-authenion-3-2-1-0-release-notes" target="_blank"><u>Features & Enhancements</u></a>, 
+													 <a href="https://support.likemindsconsulting.com/en/support/solutions/articles/48001290012-authenion-3-2-1-0-release-notes" target="_blank"><u>Fixes</u></a>.</p>
 
 
 
@@ -1075,9 +1082,9 @@
 
 								<td>
 									<ul>
-										<li><p class="col-para-table">Red Hat Enterprise Linux 9</p></li>
+										<li><p class="col-para-table">Red Hat Enterprise Linux 8,9</p></li>
 										<!--<li><p class="col-para-table">CentOS 7 & above</p></li>-->
-										<li><p class="col-para-table">Oracle Enterprise Linux 9</p></li>
+										<li><p class="col-para-table">Oracle Enterprise Linux 8,9</p></li>
 										<li><p class ="col-para-table">Microsoft Windows Server 2016, 2019, 2022 and 2025</p></li>
 										<!-- <li><p class="col-para-table">Windows Server 2025</p></li>
 										<li><p class="col-para-table">Windows Server 2022</p></li>
@@ -1099,7 +1106,7 @@
 
 									<ul>
 										<li>
-											<p class="col-para-table">OpenJDK 17 to 23</p>
+											<p class="col-para-table">OpenJDK 17 to 25</p>
 										</li>
 										
 									</ul>
@@ -4544,10 +4551,177 @@
 					</div>
 
 
+<!-- Security & WAF Configuration -->
+<a style="padding:32px" name="Security&WAFConfiguration"></a>
+<p class="col-sub-headings">13. Security & WAF Configuration</p>
+<p class="col-para" style="margin-left: 20px;">
+	This section provides instructions for enabling and configuring ModSecurity WAF and Reserved Headers.
+</p>
+
+<p class="col-sub-headings-sub" style="margin-left: 20px;"><b>1. ModSecurity (WAF) Configuration</b></p>
+<p class="col-para" style="margin-left: 25px;">
+	Authenion includes the ModSecurity Web Application Firewall (WAF), which is turned off by default.</p>
+
+<ol class="col-para">
+	<li>
+		<p class="col-para">
+			Enable ModSecurity in authenion.conf. Open the authenion.conf file located in the <i>"&lt;authenion_install_dir&gt;/server/conf"</i> directory.
+		</p>
+		<!-- TABLE3 -->
+		<div class="div-tables3" style="margin-left: -3px;">
+			<div class="div-table3-row1">
+				<div class="div-table3-col">#] cd &lt;authenion_install_dir&gt;/server/conf</div>
+			</div>
+			<div class="div-table3-row1">
+				<div class="div-table3-col">#] vi authenion.conf</div>
+			</div>
+		</div>
+		<p class="col-para">Inside the http { } block, ensure the following directive is enabled:</p>
+		<div class="div-tables3" style="margin-left: -3px;">
+			<div class="div-table3-row1">
+				<div class="div-table3-col">modsecurity on;</div>
+			</div>
+		</div>
+<br>
+		<!-- Image with onclick event -->
+						<img src="assets/img/authenion-3.0/authenionconf.png" alt="" style="margin-left:5px;width: 41%;height:40%;cursor:pointer" onclick="openModal('modalContainerauthenionconf', 'modalImageauthenionconf')" class="col-images-intro" />
+
+						<!-- Modal container -->
+						<div id="modalContainerauthenionconf" class="modal-container" onclick="closeModal('modalContainerauthenionconf')">
+							<img id="modalImageauthenionconf" class="modal-image" src="assets/img/authenion-3.0/authenionconf.png" alt="">
+						</div>
+						<br />
+
+		<p class="col-para">
+			<i><b>Note:</b> Setting 'modsecurity on;' enables WAF inspection globally across all virtual servers and locations. To disable ModSecurity completely, change this directive to 'modsecurity off;'.</i>
+		</p>
+	</li>
+
+	<li>
+		<p class="col-para">
+			Set the WAF mode in modsecurity.conf located in the <i>"&lt;authenion_install_dir&gt;/server/conf/modsec"</i> directory.
+		</p>
+		<div class="div-tables3" style="margin-left: -3px;">
+			<div class="div-table3-row1">
+				<div class="div-table3-col">#] cd &lt;authenion_install_dir&gt;/server/conf/modsec</div>
+			</div>
+			<div class="div-table3-row1">
+				<div class="div-table3-col">#] vi modsecurity.conf</div>
+			</div>
+		</div>
+		<p class="col-para">Update the SecRuleEngine directive to the desired mode:</p>
+		<div class="div-tables3" style="margin-left: -3px;">
+			<div class="div-table3-row1">
+				<div class="div-table3-col">SecRuleEngine On</div>
+			</div>
+		</div>
+
+		<br>
+		<!-- Image with onclick event -->
+						<img src="assets/img/authenion-3.0/modsecurityconf.png" alt="" style="margin-left:5px;width: 41%;height:40%;cursor:pointer" onclick="openModal('modalContainermodsecurityconf', 'modalImagemodsecurityconf')" class="col-images-intro" />
+
+						<!-- Modal container -->
+						<div id="modalContainermodsecurityconf" class="modal-container" onclick="closeModal('modalContainermodsecurityconf')">
+							<img id="modalImagemodsecurityconf" class="modal-image" src="assets/img/authenion-3.0/modsecurityconf.png" alt="">
+						</div>
+						<br />
+
+		<p class="col-para">
+			<i><b>Note:</b> The default mode is DetectionOnly, so you can review logs for false positives before switching to On.</i>
+		</p>
+	</li>
+
+	<li>
+		<p class="col-para">Restart the Authenion service to apply the changes.</p>
+	</li>
+</ol>
+
+<p class="col-para" style="margin-left: 25px;"><b>ModSecurity Mode Behavior</b></p>
+<table class="systemrequiremetable" cellpadding="5" cellspacing="5" style="background-color: #f5f5f6; margin-left: 30px; width: 66%;">
+	<thead>
+		<tr>
+			<th class="symcomponent">Mode</th>
+			<th class="symcomponent">Request Handling</th>
+		</tr>
+	</thead>
+	<tbody class="tbody">
+		<tr>
+			<td><p class="col-para-table">Off</p></td>
+			<td><p class="col-para-table">Rules are not evaluated; all requests pass through normally.</p></td>
+		</tr>
+		<tr>
+			<td><p class="col-para-table">DetectionOnly (Default)</p></td>
+			<td><p class="col-para-table">Rules are evaluated and matches are logged, but requests are not blocked.</p></td>
+		</tr>
+		<tr>
+			<td><p class="col-para-table">On (Enforcing)</p></td>
+			<td><p class="col-para-table">Requests exceeding the CRS anomaly threshold are blocked with HTTP 403.</p></td>
+		</tr>
+	</tbody>
+</table>
+<br />
+
+<!-- HEADER SPOOFING PREVENTION (RESERVED HEADERS) -->
+<p class="col-sub-headings-sub" style="margin-left: 20px;"><b>2. Header Spoofing Prevention (Reserved Headers)</b></p>
+<p class="col-para" style="margin-left: 25px;">
+	To prevent clients from spoofing identity or authorization headers, Authenion strips client-supplied copies of reserved headers on every request (protected, unprotected, and excluded URLs).
+
+<ol class="col-para">
+	<li>
+		<p class="col-para">
+			Verify that the following directive is present inside the http { } block of <i>"&lt;authenion_install_dir&gt;/server/conf/authenion.conf"</i>:
+		</p>
+		<div class="div-tables3" style="margin-left: -3px;">
+			<div class="div-table3-row1">
+				<div class="div-table3-col">authenion_authz_reserved_headers reserved_headers.conf;</div>
+			</div>
+		</div>
+	</li>
+<br>
+	
+
+	<li>
+		<p class="col-para">
+			Open <i>"&lt;authenion_install_dir&gt;/server/conf/reserved_headers.conf"</i> and list one header name per line. A trailing * matches a prefix. 
+		</p>
+		<p class="col-para"> <b>For example:</b></p>
+		<div class="div-tables3" style="margin-left: -3px;">
+			<div class="div-table3-row1">
+				<div class="div-table3-col">X-REMOTE-USER</div>
+			</div>
+			<div class="div-table3-row1">
+				<div class="div-table3-col">X-REMOTE-GROUP</div>
+			</div>
+			<div class="div-table3-row1">
+				<div class="div-table3-col">X-USER-EMAIL</div>
+			</div>
+			<div class="div-table3-row1">
+				<div class="div-table3-col">X-APP-*</div>
+			</div>
+		</div>
+		<br>
+		<!-- Image with onclick event -->
+						<img src="assets/img/authenion-3.0/Headersconf.png" alt="" style="margin-left:5px;width: 41%;height:40%;cursor:pointer" onclick="openModal('modalContainerHeadersconf', 'modalImageHeadersconf')" class="col-images-intro" />
+
+						<!-- Modal container -->
+						<div id="modalContainerHeadersconf" class="modal-container" onclick="closeModal('modalContainerHeadersconf')">
+							<img id="modalImageHeadersconf" class="modal-image" src="assets/img/authenion-3.0/Headersconf.png" alt="">
+						</div>
+						<br />
+		<p class="col-para">
+			<i><b>Note:</b> Do not add a standalone * entry in reserved_headers.conf. Nginx will reject the configuration at startup ([emerg]) to prevent stripping every request header.</i>
+		</p>
+	</li>
+	<li>
+		<p class="col-para">Restart the Authenion service to apply the changes.</p>
+	</li>
+</ol>
+
+
 
 					 <!-- Authenion Health-check -->
 						<a style="padding:32px" name="health-check section"></a>
-						<p class="col-sub-headings">13. Authenion Health-check</p>
+						<p class="col-sub-headings">14. Authenion Health-check</p>
 						<ol class="col-para">
 							<li><p class="col-para">To check the Authenion status through the heartbeat URL, enter the following URL in the browser. This can be used for monitoring the Authenion services.<p></li>
 						</ol>
@@ -4564,7 +4738,7 @@
                    <!--User Modified Pages-->
 				   <div>
 					<a style="padding: 35px" name="User Modified Pages"></a>
-					<p class="col-sub-headings">14. User-Customized Templates</p>
+					<p class="col-sub-headings">15. User-Customized Templates</p>
 					<p class="col-sub-headings-sub" style="margin-left: 20px;"><b>Email Page Templates</b></p>
 					<p class="col-para" style="margin-left: 20px;">
                     Authenion enables customization of user-facing pages, such as emails and forms, using HTML, CSS, JavaScript, and localization files with dynamic placeholders for messages and user-specific data.Templates are located in  <authenion_install_dir>/config/html/emailTemplates and localization messages in <authenion_install_dir>/config/html/locale/messages_en.properties.
@@ -6120,7 +6294,7 @@
 						<p class="col-sub-headings-sub" style="margin-left: 20px;">
    <u><b>MultiUser Login</b></u> 
 </p>
-				<p class="col-para" style="margin-left: 30px;">Users whose login ID is linked to more than one account can choose which account to use at login.The account selection page shows identifying details for each account (for example, supplier, person, or organization name) so users can pick the right one easily.
+				<p class="col-para" style="margin-left: 30px;">Users whose login ID is linked to more than one account can choose which account to use at login.The account selection page shows identifying details for each account (e.g.,, supplier, person, or organization name) so users can pick the right one easily.
 						
 
 <p class="col-para" style="margin-left: 20px;">
@@ -6281,7 +6455,7 @@ Adjust the query to match the display name your organization wants to show.</p>
 						<!--<p class="col-sub-headings-sub"><b>1. Pre-requisites</b></p>
 	<ol class="col-para">
 		<li><p class="col-para">Install the Oracle Apex application in a dedicated physical / virtual server</p></li>
-		<li><p class="col-para">Configure Apex application with a listen port (for example, 8080)</p></li>
+		<li><p class="col-para">Configure Apex application with a listen port (e.g.,, 8080)</p></li>
 	</ol>-->
 
 						<p class="col-sub-headings-sub" style="margin-left: 20px;"><b>2. SSO Integration Workflow</b></p>
@@ -8816,7 +8990,7 @@ load balancers can be adjusted to point to the new instance to take overtraffic.
 
     <!-- Authenion Table -->
     <p class="col-sub-headings" id="Authenion-table">Authenion</p>
-	<p class="col-para" style="margin-left: 30px;">Currently Supported Releases: Authenion 3.2.0.x, 3.1.0.x, 3.0.1.x, 3.x, 2.x</p>
+	<p class="col-para" style="margin-left: 30px;">Currently Supported Releases: Authenion 3.2.1.x, 3.2.0.x, 3.1.0.x, 3.0.1.x, 3.x, 2.x</p>
 
       <table class="systemrequiremetable" cellpadding="4" cellspacing="4" style="background-color:#f5f5f6; margin-left: 30px; width: 96%">
     
@@ -8831,6 +9005,15 @@ load balancers can be adjusted to point to the new instance to take overtraffic.
     </tr>
     
 	<tbody class="tbody">
+		<tr>
+            <td style="width: 1%; white-space: nowrap;"><p class="col-para-table">Authenion 3.2.1.x</p></td>
+            <td><p class="col-para-table">December 2026</p></td>
+            <td><p class="col-para-table">Active Maintenance</p></td>
+           <td><ul><p class="col-para-table">--</p></ul></td>
+            <td><ul><p class="col-para-table">--</p></ul></td>
+            <td><ul><p class="col-para-table">--</p></ul></td>
+            <td><ul><p class="col-para-table">--</p></ul></td>
+        </tr>
 		 <tr>
             <td style="width: 1%; white-space: nowrap;"><p class="col-para-table">Authenion 3.2.0.x</p></td>
             <td><p class="col-para-table">December 2026</p></td>
@@ -8838,7 +9021,7 @@ load balancers can be adjusted to point to the new instance to take overtraffic.
            <td><ul><p class="col-para-table">--</p></ul></td>
             <td><ul><p class="col-para-table">--</p></ul></td>
             <td><ul><p class="col-para-table">--</p></ul></td>
-            <td><ul><p class="col-para-table">--</p></ul></td>
+            <td><ul><p class="col-para-table">Yes</p></ul></td>
         </tr>
         <tr>
             <td style="width: 1%; white-space: nowrap;"><p class="col-para-table">Authenion 3.1.0.x</p></td>
@@ -9091,7 +9274,7 @@ load balancers can be adjusted to point to the new instance to take overtraffic.
 	<p class="col-sub-headings-sub"><b>1. Pre-requisites</b></p>
 	<ol class="col-para">
 		<li><p class="col-para">Install the Oracle Hyperion application in a dedicated physical / virtual server</p></li>
-		<li><p class="col-para">Configure Hyperion application with a listen port (for example, 8080)</p></li>
+		<li><p class="col-para">Configure Hyperion application with a listen port (e.g.,, 8080)</p></li>
 	</ol>
 
 	<p class="col-sub-headings-sub"><b>2. SSO Integration Workflow</b></p>-->
@@ -9963,7 +10146,7 @@ load balancers can be adjusted to point to the new instance to take overtraffic.
 	<p class="col-sub-headings-sub"><b>1. Pre-requisites</b></p>
 	<ol class="col-para">
 		<li><p class="col-para">Install the Unifier application in a dedicated physical / virtual server</p></li>
-		<li><p class="col-para">Configure Unifier application with a listen port (for example, 8080)</p></li>
+		<li><p class="col-para">Configure Unifier application with a listen port (e.g.,, 8080)</p></li>
 	</ol>
 
 	<p class="col-sub-headings-sub"><b>2. SSO Integration Workflow</b></p>-->
@@ -10535,7 +10718,7 @@ load balancers can be adjusted to point to the new instance to take overtraffic.
 	<p class="col-sub-headings-sub"><b>1. Pre-requisites</b></p>
 	<ol class="col-para">
 		<li><p class="col-para">Install the Oracle Agile PLM application in a dedicated physical / virtual server</p></li>
-		<li><p class="col-para">Configure Agile PLM application with a listen port (for example, 8080)</p></li>
+		<li><p class="col-para">Configure Agile PLM application with a listen port (e.g.,, 8080)</p></li>
 	</ol>
 
 	<p class="col-sub-headings-sub"><b>2. SSO Integration Workflow</b></p>-->
